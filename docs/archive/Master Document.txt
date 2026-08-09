@@ -1,0 +1,328 @@
+Solution Idea:
+----------------------------------
+For a famous game Raid Shadow Legends, I want to create an application for personal management purposes that will do the followings:
+
+ACCOUNTS:
+- Add/Remove Accounts
+
+CHAMPIONS:
+- Add/Remove Factions
+- Add/Remove Champion Rarities (such as Mythical, Legendary, Epic, Rare, Uncommon, Common)
+- Add/Remove Champion Roles (such as Attack, Defense, HP, Support)
+- Add/Remove Champions and associate them with account(s) when pulled
+- Add/Remove Champions' Statistics (such as HP, Attack, Defense, Speed, C.Rate, C.Damage, Resistance, Accuracy). Statistics are Base, then those added from artifacts, then from Arena Bonuses, then from Live Arena (Area) Bonuses, and from Relics)
+
+ARTIFACTS AND ACCESSORIES:
+- Add/Remove Artifact and Accessory types
+- Add/Remove Artifact and Accessory Sets and Set advantages
+- Add/Remove Artifacts and Accessories and assiciate them with champions
+- Suggests best artifacts for the champion
+
+SHARDS:
+- Add/Remove shard types
+- Add/Remove Shards
+- Define Mercy Counters per shard type and per champion rarity type
+- Support summoning the champions. Champions can be summoned 1 at a time or 10 at a time. I want a background worker that monitors the Gameplay and allows to hint back when summon is executed, so that I don't have to manually do this.
+
+SOULSTONES:
+- Add/Remove soul stone types
+- Add/Remove Soulstones
+
+PROMOCODES:
+- Add/Remove promo codes with details
+- Associate promo codes with accounts when used
+
+SIMULATOR:
+- The application's background worker, should be able to:
+	- launch Plarium Play
+	- add/remove accounts that are already created
+	- switch between the accounts
+	- click the play button and wait for Raid Shadow Legends to launch
+	- add/remove the steps for the game-play
+	- simulate the steps for the game-play
+	- let AI to control the simulator
+	
+=====================================================================================================================================Functional Requirements:
+----------------------------------
+1.	PROJECT OVERVIEW
+	The objective is to develop a personal management and community-driven companion application for the game Raid: Shadow Legends. The application handles manual account management, inventory tracking (champions, artifacts, shards, soulstones, food resources), advanced progression calculators (speed tuning, 6-star prioritization, gear filtering), summon simulations, and dynamic meta suggestions powered by a shared remote source of truth.
+   
+2.	FUNCTIONAL REQUIREMENTS
+
+2.1		Account & Promotional Management
+2.1.1	FR-ACC-01: The system must allow users to add and remove game accounts.
+2.1.2	FR-ACC-02: The system must support tracking promo codes with specific details and associate them with accounts upon use.
+
+2.2		Champion & Roster Management
+2.2.1	FR-CHP-01: The system must allow users to add and remove factions, champion rarities and champion roles.
+2.2.2	FR-CHP-02: The system must allow users to add and remove individual champions and assiciate them with specific accounts when pulled.
+2.2.3	FR-CHP-03: The system must track detailed champion statistics categorized by source such as: Base Stats, Artifact additions, Arena Bonuses, Live Arena (Area) Bonuses, and Relics.
+2.2.4	FR-CHP-04: The system must feature an intelligent progression advisor that evaluates the user's manual Roster against stage requirements to recommend optimal targets for 6-star upgrades.
+2.2.5	FR-CHP-05: The system must provide a Faction Wars and Doom Tower matrix tracker to highlight owned champions meeting specific room or faction requirements.
+
+2.3		Artifacts, Accessories & Gear Optimization
+2.3.1	FR-ART-01: The system must allow users to add, remove and manage artifact and accessory types, sets and set advantages.
+2.3.2	FR-ART-02: The system must allow users to associate artifacts and accessories with specific champions.
+2.3.3	FR-ART-03: The system must provide recommendations for the best artifacts suited for a given champion.
+2.3.4	FR-ART-04: The system must feature a smart gear rules engine to evaluate and grade incoming artifacts as "Keep" or "Sell" based on customizable substate matrices.
+
+2.4		Shards, Soulstones & Summoning System
+2.4.1	FR-SHD-01: The system must support additions and removing shard types, individual shards, soulstone types and soulstones.
+2.4.2	FR-SHD-02: The system must track and define mercy counters per shard type and per champion rarity type.
+2.4.3	FR-SHD-03: The system must support summoning simulations for single (x1) and multi (x10) summons.
+2.4.4	FR-SHD-04: The system must fetch dynamic champion synergy guides and stage-based team suggestions from a remote shared source of truth instantly upon champion registeration.
+
+2.5		Advanced Calculations & Resource Management
+2.5.1	FR-RES-01: The system must include a resource and "food" calculator to blueprint required experience brews and lower-rank champions needed for target upgrades.
+2.5.2	FR-SPD-01: The system mus feature a visual speed-tuning timeline calculator to simulate turn-order rotations and skill loops for Clan Boss and PvP setups.
+	
+=====================================================================================================================================Use Cases:
+----------------------------------
+3.1		Use Case Matrix
+
+UC-ID	Use-Case Name						Actor			Description
+UC-01	Manage Accounts & Promos			User/System		Add/remove accounts, switch active profiles, and redeem promo codes
+UC-02	Manage Champion Roster & Progress	User/System		Configure factions, track statistics and utilize AI progression advisors for upgrade prioritization
+UC-03	Manage Gear & Smart Rules			User/System		Track artifacts/accessories, run gear optimization, and evaulate items via keeper/sell rules.
+UC-04	Execute Summons & Fetch Meta		User/System		Perform 1x/10x summons, track mercy counters, and pull dynamic team guides from a web source.
+UC-05	Execute Advanced Calculations		User/System		Simmulate muti-turn speed tunes and compute exact 
+
+3.1.1	UC-01: Manage accounts & Promos		
+		Primary Actor: User
+		Precoditions: Application is Open
+		Main Flow:
+			User select the Account Management modeule.
+			User Chooses to add a new account or remove and existing one.
+			User input or selects promo codes detail entries and links them to a targeted account.
+			System saves the assiciation.
+		
+3.1.2	UC-02: Manage Champion Roster & Progress
+		Primary Actor: User
+		Precoditions: Account exists within the System
+		Main Flow:
+			User adds/removes game factions, roles, or rarities.
+			User registers a newly pulled champion and associates them with an account.
+			User updates stats broken down across Base, artifacts, Arena Bonuses, Live Arena Bonuses, and Relics.
+			System cross-references the roster against stage targets and displays 6-star upgrade recommendations.
+			
+3.1.3	UC-03: Manage Gear & Smart Rules
+		Primary Actor: User
+		Precoditions: Champion exists in the roster
+		Main Flow:
+			User defines artifact/accessory types, sets & set advantages.
+			User links specific pieces of gear to a champion.
+			User runs artifact recommendations or evaluates gear items through the smart keeper/sell rules engine.
+			
+3.1.4	UC-04: Execute Summons & Fetch Meta
+		Primary Actor: User
+		Precoditions: Shards/Soulstones are added to the inventory
+		Main Flow:
+			User configures/tracks mercy counters per shard type and champion rarity.
+			User initiates 1x or 10x summon sequence.
+			System registers the pulled champion(s) locally and queries the remote web source of truth to present optimal stage team synergies instantly.
+			
+3.1.3	UC-05: Execute Advanced Calculations
+		Primary Actor: User
+		Precoditions: Champion list and gear data are populated
+		Main Flow:
+			User selects either the Speed Tuning or Food Calculator module.
+			User inputs target champion matrics or desired upgrade thresholds.
+			System simulates turn-order mechanics or maps out precise resource blueprints.
+	
+=====================================================================================================================================RAID: Shadow Legends, Intelligent Helper - Comprehensive Requirements & Functional Specification Document:
+-------------------------------------------------------------------------------------------------------------------------------------
+1. 	Business Requirements
+-------------------------------------------------
+1.1	BR-01 (Value Delivery): Provide a comprehensive personal management and community-driven companion application for Raid: Shadow Legends players to optimize resource management, roster tracking, and tactical planning.
+
+1.2	BR-02 (Safety & Compliance): Ensure core tracking and calculation features operate entirely client-side via manual inputs and local data storage, shielding users from automated gameplay penalties while maintaining a clear disclaimer of independence from Plarium.
+
+1.3	BR-03 (Extensibility): Establish a modular foundation (Vertical Slice Architecture) that enables seamless integration of remote web data (shared source of truth) and potential future cross-platform scaling.
+
+1.4	BR-04 (Multi-Platform Reach): Enable users to access and manage their companion data seamlessly across Windows Desktop, Web browsers, Android, and iOS devices.
+
+1.5	BR-05 (Automated Delivery): Establish automated build, test, and release pipelines (CI/CD) to streamline updates across all client targets and installer distributions.
+-------------------------------------------------
+2.	User Requirements (Use Cases)
+-------------------------------------------------
+2.1	UR-01 (Account Management): As a player, I want to add, remove, and switch between multiple game accounts and redeem associated promo codes.
+
+2.2	UR-02 (Roster & Progression Tracking): As a player, I want to manage factions, roles, rarities, and detailed champion statistics by origin, and receive smart 6-star upgrade recommendations.
+
+2.3	UR-03 (Gear & Inventory Control): As a player, I want to track artifacts and accessories, link them to champions, and evaluate items using a smart keeper/sell rules engine.
+
+2.4	UR-04 (Summon & Meta Integration): As a player, I want to execute 1x/10x summons, track mercy counters, and instantly fetch dynamic team guides from a remote source when a champion is pulled.
+
+2.5	UR-05 (Advanced Calculations): As a player, I want to simulate multi-turn speed tunes and calculate exact food and resource blueprints for target upgrades.
+
+2.6	UR-06 (Automation & Simulation): As a background worker/AI actor, I want to launch Plarium Play, switch accounts, launch the game client, and simulate automated workflow steps.
+-------------------------------------------------
+3.	Product Requirements (Core Modules)
+-------------------------------------------------
+3.1	PR-01 (Accounts Module): Multi-account profile switcher and promotional code tracking subsystem.
+
+3.2	PR-02 (Champions Module): Faction, rarity, role, and source-categorized statistic management system coupled with Faction Wars/Doom Tower matrix trackers.
+
+3.3	PR-03 (Gear Module): Artifact/accessory type manager, set advantage mapping, and automated keep/sell filtering rules engine.
+
+3.4	PR-04 (Summons & Soulstones Module): Shard/soulstone inventory, mercy counter tracking per rarity, 1x/10x summon simulation, and remote web metadata fetcher.
+
+3.5	PR-05 (Calculators Module): Resource/food leveling blueprint calculator and visual speed-tuning timeline simulator.
+
+3.6	PR-06 (Automation & Simulator Module): Background worker interface for Plarium Play process management, game client execution, step recording, and AI control hooks.
+
+3.7	PR-07 (Cross-Platform Client Suite): Multi-client applications sharing core business logic via .NET libraries (or web services).
+
+3.8	PR-08 (Distribution & Packaging): Automated desktop installer generation and mobile app bundle packaging.
+
+3.9	PR-09 (CI/CD Pipeline): GitHub Actions workflows for continuous integration, automated testing, and release artifact generation.
+-------------------------------------------------
+4.	Functional Requirements
+-------------------------------------------------
+4.1	Account & Promotional Management
+FR-ACC-01: The system must allow users to add and remove game accounts.
+FR-ACC-02: The system must support tracking promo codes with specific details and associate them with accounts upon use.
+
+4.2 Champion & Roster Management
+FR-CHP-01: The system must allow users to add and remove factions, champion rarities, and champion roles.
+FR-CHP-02: The system must allow users to add and remove individual champions and associate them with specific accounts when pulled.
+FR-CHP-03: The system must track detailed champion statistics categorized by source such as: Base Stats, Artifact additions, Arena Bonuses, Live Arena (Area) Bonuses, and Relics.
+FR-CHP-04: The system must feature an intelligent progression advisor that evaluates the user's manual roster against stage requirements to recommend optimal targets for 6-star upgrades.
+FR-CHP-05: The system must provide a Faction Wars and Doom Tower matrix tracker to highlight owned champions meeting specific room or faction requirements.
+
+4.3 Artifacts, Accessories & Gear Optimization
+FR-ART-01: The system must allow users to add, remove, and manage artifact and accessory types, sets, and set advantages.  FR-ART-02: The system must allow users to associate artifacts and accessories with specific champions.
+FR-ART-03: The system must provide recommendations for the best artifacts suited for a given champion.
+FR-ART-04: The system must feature a smart gear rules engine to evaluate and grade incoming artifacts as "Keep" or "Sell" based on customizable substat matrices.
+
+4.4 Shards, Soulstones & Summoning System
+FR-SHD-01: The system must support adding and removing shard types, individual shards, soulstone types, and soulstones.
+FR-SHD-02: The system must track and define mercy counters per shard type and per champion rarity type.
+FR-SHD-03: The system must support summoning simulations for single (1x) and multi (10x) summons.
+FR-SHD-04: The system must fetch dynamic champion synergy guides and stage-based team suggestions from a remote shared source of truth instantly upon champion registration.
+
+4.5 Advanced Calculations & Resource Management
+FR-RES-01: The system must include a resource and "food" calculator to blueprint required experience brews and lower-rank champions needed for target upgrades.
+FR-SPD-01: The system must feature a visual speed-tuning timeline calculator to simulate turn-order rotations and skill loops for Clan Boss and PvP setups.
+
+4.6 Automation & Simulator Engine
+FR-AUT-01: The application's background worker must be capable of launching Plarium Play, adding/removing created accounts, and switching between them.
+FR-AUT-02: The system must launch Raid: Shadow Legends by clicking the play button and waiting for the game executable to load.  FR-AUT-03: The system must allow users to add, remove, and simulate gameplay steps.
+FR-AUT-04: The system must allow an AI module to control the simulator interface and hint back when execution states (such as summons) occur.
+-------------------------------------------------
+5.	Non-Functional Requirements (NFRs)
+-------------------------------------------------
+5.1	NFR-01 (Data Storage): All local roster, account, and inventory data must be persisted via a lightweight embedded database (SQLite) stored locally in the user application data directory.
+
+5.2	NFR-02 (Data Backup & Portability): The system must provide data import and export utilities (e.g., JSON or database backup files) to allow users to securely backup their local state or migrate data across devices.
+
+5.3	NFR-03 (Performance & Responsiveness): UI rendering in WPF must remain fluid, completing optimization calculations (such as speed tuning and gear filtering) in under 500 milliseconds.
+
+5.4	NFR-04 (Architecture & Decoupling): The application must be structured using Vertical Slice Architecture, ensuring feature modules are isolated and depend only on shared core abstractions to support future web API extraction.
+
+5.5	NFR-05 (Configuration Management): The application must maintain a global configuration file handling user preferences, UI themes, file path bindings for the Plarium Play client (for automation), and remote web API endpoints.
+
+5.6	NFR-06 (Reliability): The background process automation worker must handle unexpected game client crashes gracefully without corrupting the local SQLite state file.
+
+5.7	NFR-07 (Backend & Data Sync): While local SQLite storage can remain for the offline desktop companion, multi-platform support requires a lightweight Web API service layer to securely sync accounts and rosters across web and mobile clients.
+
+5.8	NFR-08 (CI/CD Automation): Code pushes and tagged releases on GitHub must trigger automated workflows to build binaries, run test suites, compile desktop installers, and package mobile/web artifacts.
+
+5.9	NFR-09 (Installer & Code Signing): Desktop installers (such as MSIX or standalone setup packages) must be structured for clean user installation, with provisions for local directory permissions.
+-------------------------------------------------
+6.	System Architecture
+-------------------------------------------------
+6.1	High-Level Deployment & Communication Topography
+	The application follows a hybrid-cloud and client-server architectural pattern to support offline capabilities on desktop while synchronizing data across multi-platform clients (Web, Android, iOS).
+
+	- Windows Desktop Client (.NET / WPF MVVM): Operates primarily with a local embedded SQLite database for high-performance offline tracking, gear calculations, and background process automation. It optionally syncs state with the central backend API when online.
+
+	- Web Client (Angular / TypeScript) & Mobile Clients (Android / iOS): Lightweight presentation layers that rely entirely on the central Web API and cloud database for account management and roster viewing.
+
+	- Shared Source of Truth (Remote Web Location): A cloud-hosted JSON/CDN endpoint supplying dynamic champion synergy guides, stage strategies, and gear keeper/sell rules.
+
+6.2	Code Reuse & Modular Strategy
+	- Core Shared Logic (.NET Class Library): Stat calculations, leveling math, speed-tuning simulation logic, and data validation rules are packaged into shared C# libraries to maintain consistency between the WPF desktop client and the backend server.
+
+	- Cross-Platform Separation: Presentation and UI states are handled natively per client framework (WPF for Windows, Angular for Web, native/cross-platform frameworks for mobile).
+-------------------------------------------------
+7.	API Contract Specification (OpenAPI / REST Blueprint)
+-------------------------------------------------
+Below is the core REST API contract blueprint defining how Web and Mobile clients communicate with the backend services.
+
+7.1 Authentication & Accounts
+	- POST /api/v1/auth/sync
+		- Description: Authenticates user session and syncs local profile states.
+		- Payload Request: { "deviceId": "string", "accountName": "string" }
+		- Response: { "token": "string", "syncedAt": "timestamp" }
+		
+7.2	Champions & Roster
+	- GET /api/v1/champions/meta
+		- Description: Fetches the remote "source of truth" synergy guides and stage team suggestions.
+		- Response: Array of champion meta rules, optimal stage teams, and synergy ratings.
+	- POST /api/v1/roster/sync
+		- Description: Synchronizes newly pulled champions and roster updates to the cloud database.
+		- Payload Request: { "accountId": "string", "championId": "string", "rarity": "string", "stats": { ... } }
+		- Response: { "status": "success", "updatedRosterId": "string" }
+	- GET /api/v1/roster/{accountId}
+		- Description: Fetch all champions owned by a specific account, including categorized stats (Base, Artifacts, Arena, Live Arena, Relics).
+		- Response: Array of champion objects with detailed stat mappings.
+	- POST /api/v1/roster/{accountId}/champions
+		- Description: Register a newly pulled champion and link them to the account.
+		- Payload: { "championId": "string", "rarity": "string", "stats": { "base": {...}, "artifacts": {...} } }
+		- Response: { "instanceId": "string", "status": "saved" }
+	- GET /api/v1/roster/{accountId}/progression-advice
+		- Description: Run the intelligent progression algorithm to evaluate the user's manual roster and suggest 6-star upgrade priorities.
+		- Response: { "recommendedChampions": [...], "reasoning": "string" }
+		´
+7.3	Gear & Artifacts
+	- GET /api/v1/gear/sets
+		- Description: Retrieve available artifact/accessory types, sets, and set bonuses.
+		- Response: { "sets": [...], "types": [...] }
+	- POST /api/v1/gear/evaluate-rules
+		- Description: Runs incoming artifacts through the smart keeper/sell rules engine hosted on the server.
+		- Payload Request: { "set": "string", "rarity": "string", "substats": [...] }
+		- Response: { "recommendation": "Keep" | "Sell", "score": "number" }
+	- POST /api/v1/gear/assign
+		- Description: Link an artifact or accessory piece to a specific champion.
+		- Payload: { "gearId": "string", "championInstanceId": "string" }
+		- Response: { "status": "linked" }
+		
+7.4 Shards, Mercy & Summoning
+	- GET /api/v1/summons/mercy/{accountId}
+		- Description: Track and fetch current mercy counters per shard type and rarity.
+		- Response: { "ancientMercy": 12, "voidMercy": 3, "sacredMercy": 0 }
+	- POST /api/v1/summons/simulate
+		- Description: Simulate a single (1x) or multi (10x) summon sequence.
+		- Payload: { "accountId": "string", "shardType": "Ancient" | "Void" | "Sacred" | "Prism", "count": 1 | 10 }
+		- Response: { "summonedChampions": [...], "updatedMercy": {...} }
+	- GET /api/v1/summons/meta-sync/{championId}
+		- Description: Fetch dynamic champion synergy guides and stage-based team suggestions instantly upon registration.
+		- Response: { "championId": "string", "bestSynergies": [...], "stageTeams": [...] }
+		
+7.5 Advanced Calculations & Simulations
+	- POST /api/v1/calculators/food
+		- Description: Calculate precise food/resource requirements (brews, lower-rank champions) to achieve a target rank/level.
+		- Payload: { "currentRank": 3, "targetRank": 6, "currentLevel": 1, "availableBrews": {...} }
+		- Response: { "requiredBrews": {...}, "requiredFoodCount": {...} }
+	- POST /api/v1/calculators/speed-tune
+		- Description: Simulate a multi-turn speed tuning timeline and skill loop for Clan Boss or PvP configurations.
+		- Payload: { "champions": [{ "name": "string", "speed": 245, "turnMeterBoosts": [...] }] }
+		- Response: { "isStable": true, "timelineSimulation": [...] }
+-------------------------------------------------
+8. Technology Stack & Repository Strategy
+-------------------------------------------------
+8.1 Technology Stack Selection
+	- Desktop Client: .NET 10 (WPF MVVM using CommunityToolkit.Mvvm) with embedded SQLite local database storage.
+	- Web Client: Angular + TypeScript (or React) for browser-based roster and account management.
+	- Mobile Clients: .NET MAUI (or Flutter/React Native) to share business logic and cross-platform architecture with the core .NET ecosystem.
+	- Backend API: ASP.NET Core Web API handling multi-client synchronization, authentication, and remote metadata distribution.
+	
+8.2 Repository & Branching Structure
+	- Mono-Repo Topology: A single GitHub repository containing organized subdirectories:
+		- /backend (ASP.NET Core API)
+		- /desktop (WPF Application)
+		- /web (Angular/React Client)
+		- /mobile (Cross-platform mobile app)
+		- /shared (Core C# libraries for business rules, calculations, and data validation)
+	- Branching Model: GitHub Flow model utilizing a stable main branch, a staging dev branch, and dedicated feature branches for individual slices.
