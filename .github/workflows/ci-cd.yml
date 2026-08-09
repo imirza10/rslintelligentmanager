@@ -5,26 +5,29 @@ on:
     branches: [ main ]
 
 jobs:
-  build:
-    runs-on: windows-latest
+    build:
+      runs-on: windows-latest
 
-    steps:
-    - name: Checkout Repository
-      uses: actions/checkout@v4
+      steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
 
-    - name: Setup .NET SDK
-      uses: actions/setup-dotnet@v4
-      with:
-        dotnet-version: '9.0.x'
+      - name: Setup .NET SDK
+        uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: '9.0.x'
 
-    - name: Restore Dependencies
-      run: dotnet restore src/RslIntelligentManagerSolution.sln
+      - name: Setup MSBuild
+        uses: microsoft/setup-msbuild@v2
 
-    - name: Publish ClickOnce Installer
-      run: dotnet publish src/Rsl.Desktop/Rsl.Desktop.csproj -c Release -p:PublishProfile=ClickOnceProfile -p:GenerateBootstrapper=false
+      - name: Restore Dependencies
+        run: dotnet restore src/RslIntelligentManagerSolution.sln
 
-    - name: Archive Release Artifacts
-      uses: actions/upload-artifact@v4
-      with:
-        name: RslDesktop-Installer
-        path: src/Rsl.Desktop/bin/Release/net9.0-windows/publish/
+      - name: Publish ClickOnce via MSBuild
+        run: msbuild src/Rsl.Desktop/Rsl.Desktop.csproj /p:Configuration=Release /p:PublishProfile=ClickOnceProfile /t:Publish
+        
+      - name: Archive Release Artifacts
+        uses: actions/upload-artifact@v4
+        with:
+          name: RslDesktop-Installer
+          path: src/Rsl.Desktop/bin/Release/net9.0-windows/app.publish/
