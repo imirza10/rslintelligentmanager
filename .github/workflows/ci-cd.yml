@@ -1,0 +1,30 @@
+name: Build and Release WPF App
+
+on:
+  push:
+    branches: [ main ]
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+    - name: Checkout Repository
+      uses: actions/checkout@v4
+
+    - name: Setup .NET SDK
+      uses: actions/setup-dotnet@v4
+      with:
+        dotnet-version: '9.0.x'
+
+    - name: Restore Dependencies
+      run: dotnet restore src/RslIntelligentManagerSolution.sln
+
+    - name: Publish ClickOnce Installer
+      run: dotnet publish src/Rsl.Desktop/Rsl.Desktop.csproj -c Release -p:PublishProfile=ClickOnceProfile
+
+    - name: Archive Release Artifacts
+      uses: actions/upload-artifact@v4
+      with:
+        name: RslDesktop-Installer
+        path: src/Rsl.Desktop/bin/Release/net9.0-windows/publish/
