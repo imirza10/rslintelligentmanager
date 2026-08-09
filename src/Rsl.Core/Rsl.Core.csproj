@@ -4,6 +4,8 @@
     <TargetFramework>net9.0</TargetFramework>
     <ImplicitUsings>enable</ImplicitUsings>
     <Nullable>enable</Nullable>
+    <RootNamespace>BitXperts.Games.Rsl.Core</RootNamespace>
+    <AssemblyName>BitXperts.Games.Rsl.Core</AssemblyName>
   </PropertyGroup>
 
 </Project>

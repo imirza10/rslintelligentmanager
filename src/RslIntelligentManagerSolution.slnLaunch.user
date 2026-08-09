@@ -1,0 +1,11 @@
+[
+  {
+    "Name": "New Profile",
+    "Projects": [
+      {
+        "Path": "Rsl.Desktop\\Rsl.Desktop.csproj",
+        "Action": "Start"
+      }
+    ]
+  }
+]

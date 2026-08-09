@@ -1,4 +1,4 @@
-﻿namespace Rsl.Core.Models;
+﻿namespace BitXperts.Games.Rsl.Core.Models;
 
 public class Faction
 {
