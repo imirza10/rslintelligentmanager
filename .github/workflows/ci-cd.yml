@@ -21,7 +21,7 @@ jobs:
       run: dotnet restore src/RslIntelligentManagerSolution.sln
 
     - name: Publish ClickOnce Installer
-      run: dotnet publish src/Rsl.Desktop/Rsl.Desktop.csproj -c Release -p:PublishProfile=ClickOnceProfile
+      run: dotnet publish src/Rsl.Desktop/Rsl.Desktop.csproj -c Release -p:PublishProfile=ClickOnceProfile -p:GenerateBootstrapper=false
 
     - name: Archive Release Artifacts
       uses: actions/upload-artifact@v4
