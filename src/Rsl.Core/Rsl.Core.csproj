@@ -8,4 +8,8 @@
     <AssemblyName>BitXperts.Games.Rsl.Core</AssemblyName>
   </PropertyGroup>
 
+  <ItemGroup>
+    <Folder Include="Features\RampUp\" />
+  </ItemGroup>
+
 </Project>
