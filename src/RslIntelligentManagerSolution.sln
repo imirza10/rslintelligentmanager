@@ -11,6 +11,8 @@ Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rsl.Api", "Rsl.Api\Rsl.Api.
 EndProject
 Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rslim.Tests", "Rslim.Tests\Rslim.Tests.csproj", "{7BE1B104-A1CB-4E0C-867C-909F8BFE793C}"
 EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "Rslim.Infrastructure", "Rslim.Infrastructure\Rslim.Infrastructure.csproj", "{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}"
+EndProject
 Global
 	GlobalSection(SolutionConfigurationPlatforms) = preSolution
 		Debug|Any CPU = Debug|Any CPU
@@ -69,8 +71,23 @@ Global
 		{7BE1B104-A1CB-4E0C-867C-909F8BFE793C}.Release|x64.Build.0 = Release|Any CPU
 		{7BE1B104-A1CB-4E0C-867C-909F8BFE793C}.Release|x86.ActiveCfg = Release|Any CPU
 		{7BE1B104-A1CB-4E0C-867C-909F8BFE793C}.Release|x86.Build.0 = Release|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Debug|x64.ActiveCfg = Debug|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Debug|x64.Build.0 = Debug|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Debug|x86.ActiveCfg = Debug|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Debug|x86.Build.0 = Debug|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Release|Any CPU.Build.0 = Release|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Release|x64.ActiveCfg = Release|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Release|x64.Build.0 = Release|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Release|x86.ActiveCfg = Release|Any CPU
+		{90CF52E1-DB7F-07CE-A839-72DDBD1C2D31}.Release|x86.Build.0 = Release|Any CPU
 	EndGlobalSection
 	GlobalSection(SolutionProperties) = preSolution
 		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {C53664BE-8639-4EFD-8ED5-ADC3277DB3D7}
 	EndGlobalSection
 EndGlobal
