@@ -25,13 +25,19 @@ jobs:
       - name: Restore Dependencies
         run: dotnet restore src/RslIntelligentManagerSolution.sln
 
+      - name: Build Solution
+        run: dotnet build src/RslIntelligentManagerSolution.sln --configuration Release --no-restore
+
+      - name: Run Unit & Integration Tests
+        run: dotnet test src/RslIntelligentManagerSolution.sln --configuration Release --no-build --verbosity normal
+
       - name: Publish ClickOnce via MSBuild
         run: msbuild src/Rsl.Desktop/Rsl.Desktop.csproj /p:Configuration=Release /p:PublishProfile=ClickOnceProfile /t:Publish
 
       - name: Archive Release Artifacts
         uses: actions/upload-artifact@v4
         with:
-          name: RslDesktop-Installer
+          name: rslim-desktop-installer
           path: src/Rsl.Desktop/bin/Release/net9.0-windows/app.publish/
 
   release:
@@ -45,17 +51,17 @@ jobs:
       - name: Download Artifacts
         uses: actions/download-artifact@v4
         with:
-          name: RslDesktop-Installer
+          name: rslim-desktop-installer
           path: ./installer-files
 
       - name: Compress Installer Files
         run: |
           cd installer-files
-          zip -r ../RslDesktop-Installer.zip *
+          zip -r ../rslim-desktop-installer.zip *
 
       - name: Create GitHub Release
         uses: softprops/action-gh-release@v3
         with:
-          files: RslDesktop-Installer.zip
+          files: rslim-desktop-installer.zip
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
